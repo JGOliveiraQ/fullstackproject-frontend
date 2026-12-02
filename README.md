@@ -68,16 +68,19 @@ Abra o endereço informado pelo `serve` (normalmente `http://localhost:3000` ou 
 
 ## Configuração da API
 
-No início de `app.js`, ajuste a constante:
+Por padrão, o app usa `http://localhost:3000/produtos`. Para apontar para outra API, defina `window.API_URL` antes de carregar `app.js`:
 
-```js
-const API_URL = "https://fullstackproject-backend-ag5n.onrender.com/produtos";
+```html
+<script>
+  window.API_URL = "https://sua-api.exemplo.com/produtos";
+</script>
+<script src="app.js"></script>
 ```
 
-Para desenvolvimento local:
+Alternativamente, altere a constante no início de `app.js`:
 
 ```js
-const API_URL = "http://localhost:3000/produtos";
+const API_URL = window.API_URL || "http://localhost:3000/produtos";
 ```
 
 ## Endpoints utilizados
@@ -106,7 +109,7 @@ Por ser um site estático, pode ser publicado em:
 - **GitHub Pages**
 - Qualquer servidor HTTP estático
 
-Lembre-se de atualizar `API_URL` para a URL pública do backend e garantir que o CORS do backend permita a origem do frontend.
+Lembre-se de definir `window.API_URL` (ou editar `API_URL`) para a URL pública do backend e garantir que o CORS do backend permita a origem do frontend.
 
 ## Licença
 
