@@ -1,37 +1,113 @@
-# Frontend do Catálogo de Produtos
+<div align="center">
 
-Frontend simples em HTML, CSS e JavaScript que utiliza todas as rotas do backend.
+# Catálogo de Produtos — PWA
 
-## Executar
+**Frontend em HTML, CSS e JavaScript puro para consumir a API de produtos.**
 
-1. Inicie o backend na porta 3000.
-2. Abra esta pasta em outro terminal.
-3. Execute um servidor HTTP local:
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![PWA](https://img.shields.io/badge/PWA-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white)
+
+</div>
+
+## Sobre
+
+Aplicação web responsiva e instalável que consome a [API de Produtos](https://github.com/JGOliveiraQ/fullstackproject-backend). Permite cadastrar, listar, buscar por ID, editar e excluir produtos, com atualização imediata da lista.
+
+O projeto não usa framework nem etapa de build: é composto por HTML, CSS e JavaScript modules, com **Web App Manifest** e **Service Worker** para funcionar como PWA.
+
+## Funcionalidades
+
+- Listagem de produtos em cards.
+- Cadastro de produtos com nome, categoria, preço e estoque.
+- Edição de produtos existentes.
+- Exclusão com confirmação.
+- Busca de produto por ID.
+- Mensagens de sucesso e de erro.
+- Layout responsivo.
+- Instalação como PWA e cache de arquivos estáticos.
+
+## Estrutura
+
+```text
+.
+├── index.html          # Estrutura da aplicação
+├── style.css           # Estilos e responsividade
+├── app.js              # Consumo da API e manipulação do DOM
+├── manifest.json       # Metadados da PWA
+├── sw.js               # Service Worker
+└── icon.svg            # Ícone da aplicação
+```
+
+## Como executar
+
+### Pré-requisitos
+
+- Node.js (para usar o `serve`) ou a extensão **Live Server** do VS Code
+- Backend em execução
+
+### 1. Suba o backend
 
 ```bash
+cd fullstackproject-backend
+npm install
+npm run dev
+```
+
+### 2. Sirva o frontend
+
+```bash
+cd fullstackproject-frontend
 npx serve .
 ```
 
-4. Abra no navegador o endereço informado pelo comando.
+Abra o endereço informado pelo `serve` (normalmente `http://localhost:3000` ou `http://localhost:5000`).
 
-Não abra o arquivo `index.html` diretamente. O servidor HTTP é necessário para o funcionamento correto do PWA.
+> Não abra o `index.html` diretamente pelo protocolo `file://`: o Service Worker e o manifest exigem HTTP/HTTPS.
 
-## Endereço da API
+## Configuração da API
 
-O endereço está definido no início do arquivo `app.js`:
+No início de `app.js`, ajuste a constante:
 
-```javascript
+```js
+const API_URL = "https://fullstackproject-backend-ag5n.onrender.com/produtos";
+```
+
+Para desenvolvimento local:
+
+```js
 const API_URL = "http://localhost:3000/produtos";
 ```
 
-Altere esse valor caso o backend seja executado em outro endereço ou porta.
-
-## Operações disponíveis
+## Endpoints utilizados
 
 | Ação | Método | Rota |
 |---|---|---|
-| Listar produtos | GET | `/produtos` |
-| Buscar por ID | GET | `/produtos/:id` |
-| Cadastrar | POST | `/produtos` |
-| Atualizar | PUT | `/produtos/:id` |
-| Excluir | DELETE | `/produtos/:id` |
+| Listar produtos | `GET` | `/produtos` |
+| Buscar por ID | `GET` | `/produtos/:id` |
+| Cadastrar | `POST` | `/produtos` |
+| Atualizar | `PUT` | `/produtos/:id` |
+| Excluir | `DELETE` | `/produtos/:id` |
+
+## PWA
+
+- `manifest.json` define nome, cores, ícone e modo `standalone`.
+- `sw.js` faz cache dos arquivos estáticos para carregamento offline da interface.
+- O navegador exibe a opção **Instalar aplicativo** quando os requisitos são atendidos.
+- O Service Worker exige HTTPS ou `localhost`.
+
+## Deploy
+
+Por ser um site estático, pode ser publicado em:
+
+- **Vercel** (framework: Other; output: raiz do projeto)
+- **Netlify**
+- **GitHub Pages**
+- Qualquer servidor HTTP estático
+
+Lembre-se de atualizar `API_URL` para a URL pública do backend e garantir que o CORS do backend permita a origem do frontend.
+
+## Licença
+
+Projeto acadêmico desenvolvido para fins de estudo.
